@@ -1,0 +1,86 @@
+<!-- bill.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Booking Bill</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 40px;
+      background-color: #f8f8f8;
+    }
+    .bill-box {
+      max-width: 600px;
+      margin: auto;
+      background: white;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .info-row {
+      margin: 10px 0;
+    }
+    .label {
+      font-weight: bold;
+    }
+    .total {
+      margin-top: 20px;
+      font-size: 18px;
+      color: green;
+      text-align: right;
+    }
+  </style>
+</head>
+<body>
+
+<div class="bill-box">
+  <h2>Hotel Booking Bill</h2>
+  <div class="info-row"><span class="label">Name:</span> <span id="b-name"></span></div>
+  <div class="info-row"><span class="label">Email:</span> <span id="b-email"></span></div>
+  <div class="info-row"><span class="label">Room Type:</span> <span id="b-room"></span></div>
+  <div class="info-row"><span class="label">Guests:</span> <span id="b-guests"></span></div>
+  <div class="info-row"><span class="label">Check-in:</span> <span id="b-checkin"></span></div>
+  <div class="info-row"><span class="label">Check-out:</span> <span id="b-checkout"></span></div>
+  <div class="info-row"><span class="label">Nights:</span> <span id="b-nights"></span></div>
+  <div class="info-row"><span class="label">Price/Night:</span> ₹<span id="b-price"></span></div>
+  <div class="total">Total: ₹<span id="b-total"></span></div>
+</div>
+
+<script>
+  const data = JSON.parse(localStorage.getItem('bookingData'));
+
+  if (data) {
+    const priceMap = {
+      "Single Room": 2000,
+      "Double Room": 3000,
+      "Deluxe Suite": 5000
+    };
+
+    const checkin = new Date(data.checkin);
+    const checkout = new Date(data.checkout);
+    const nights = Math.ceil((checkout - checkin) / (1000 * 60 * 60 * 24));
+    const pricePerNight = priceMap[data.roomType] || 0;
+    const total = nights * pricePerNight;
+
+    document.getElementById('b-name').innerText = data.name || data.fullName || "N/A";
+    document.getElementById('b-email').innerText = data.email || "N/A";
+    document.getElementById('b-room').innerText = data.roomType || "N/A";
+    document.getElementById('b-guests').innerText = data.guestCount || data.guests || "N/A";
+    document.getElementById('b-checkin').innerText = data.checkin || "N/A";
+    document.getElementById('b-checkout').innerText = data.checkout || "N/A";
+    document.getElementById('b-nights').innerText = nights || 0;
+    document.getElementById('b-price').innerText = pricePerNight;
+    document.getElementById('b-total').innerText = total;
+  } else {
+    document.body.innerHTML = "<h3 style='text-align:center;color:red;'>No booking data found. Please fill the form first.</h3>";
+  }
+</script>
+
+
+</body>
+</html>

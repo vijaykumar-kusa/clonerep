@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Hotel Booking</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='booking.css') }}">
+
+  <link href="https://fonts.googleapis.com/css?family=Roboto:400,700|Open+Sans&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="overlay"></div>
+
+  <div class="booking-container">
+    <h1>Book Your Stay</h1>
+   <form class="booking-form" method="POST" action="/">
+  <!-- same form inputs as before -->
+  <!-- Don't forget: -->
+  <input type="hidden" name="guestCount" id="guest-input" value="1" />
+</form>
+
+  </div>
+
+  <script>
+    let guestCount = 1;
+    function updateGuests(change) {
+      guestCount += change;
+      if (guestCount < 1) guestCount = 1;
+      document.getElementById("guest-count").textContent = guestCount;
+    }
+  </script>
+</body>
+</html>

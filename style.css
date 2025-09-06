@@ -1,0 +1,71 @@
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+}
+.hero {
+    position: relative;
+    background-image: url('h.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    height: 100vh; /* Full screen */
+    overflow: hidden;  /* 👈 Prevent spillover */
+    color: white;
+}
+
+
+.overlay {
+    background-color: rgba(0, 0, 0, 0.5); /* optional dark overlay */
+    height: 100%;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+    box-sizing: border-box;
+}
+
+.hero-content {
+    text-align: center;
+    color: white;
+}
+
+.hero-content h1 {
+    font-size: 48px;
+    margin-bottom: 10px;
+}
+
+.hero-content p {
+    font-size: 20px;
+    margin-bottom: 30px;
+}
+
+.cta-button {
+    background-color: #ffffff;
+    color: #333;
+    padding: 12px 30px;
+    font-size: 18px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+.cta-button:hover {
+    background-color: #dddddd;
+}
+
+/* Promo Box */
+.promo-box {
+    background-color: white;
+    color: #222;
+    padding: 20px 30px;
+    border-radius: 20px;
+    display: inline-block;
+    margin-bottom: 25px;
+    font-size: 18px;
+    line-height: 1.4;
+}
+.promo-box strong {
+    font-size: 28px;
+}

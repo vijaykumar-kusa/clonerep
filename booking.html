@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Hotel Booking</title>
+  <link rel="stylesheet" href="booking.css" />
+  <link href="https://fonts.googleapis.com/css?family=Roboto:400,700|Open+Sans&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-brand">Hotel Paradise</div>
+    <ul>
+      <li><a href="#">Home</a></li>
+      <li><a href="#booking-section">Book Now</a></li>
+    </ul>
+  </nav>
+
+  <!-- Background + Booking Form Section -->
+  <section class="booking-section" id="booking-section">
+    <div class="overlay"></div>
+    <div class="booking-container">
+      <h1>Book Your Stay</h1>
+     <form class="booking-form" onsubmit="handleBooking(event)">
+
+
+        <input type="text" name="fullName" placeholder="Full Name" required />
+        <input type="email" name="email" placeholder="Email" required />
+        <input type="tel" name="phone" placeholder="Phone Number" required />
+        
+        <div class="date-group">
+          <label>
+            Check-in:
+            <input type="date" name="checkin" required />
+          </label>
+          <label>
+            Check-out:
+            <input type="date" name="checkout" required />
+          </label>
+        </div>
+
+        <label>
+          Room Type:
+          <select name="roomType" required>
+            <option value="">-- Select Room Type --</option>
+            <option>Single Room</option>
+            <option>Double Room</option>
+            <option>Deluxe Suite</option>
+          </select>
+        </label>
+
+        <div class="guest-counter">
+          <label>Guests:</label>
+          <div class="counter">
+            <button type="button" onclick="updateGuests(-1)">-</button>
+            <span id="guest-count">1</span>
+            <button type="button" onclick="updateGuests(1)">+</button>
+          </div>
+          <input type="hidden" name="guestCount" id="guest-input" value="1" />
+        </div>
+
+        <textarea name="specialRequests" placeholder="Special Requests (optional)"></textarea>
+        <button type="submit">Confirm Booking</button>
+      </form>
+    </div>
+  </section>
+
+<script>
+  function handleBooking(e) {
+    e.preventDefault(); // stop form from submitting
+
+    // Get form values
+    const name = document.querySelector('[name="fullName"]').value;
+    const email = document.querySelector('[name="email"]').value;
+    const phone = document.querySelector('[name="phone"]').value;
+    const checkin = document.querySelector('[name="checkin"]').value;
+    const checkout = document.querySelector('[name="checkout"]').value;
+    const roomType = document.querySelector('[name="roomType"]').value;
+    const guestCount = document.getElementById("guest-input").value;
+    const specialRequests = document.querySelector('[name="specialRequests"]').value;
+
+    // Save data to localStorage
+    const bookingData = {
+      name,
+      email,
+      phone,
+      checkin,
+      checkout,
+      roomType,
+      guestCount,
+      specialRequests
+    };
+
+    localStorage.setItem("bookingData", JSON.stringify(bookingData));
+
+    // Redirect to the bill page (or any other page)
+    window.location.href = "bill.html";
+  }
+
+  let guestCount = 1;
+  function updateGuests(change) {
+    guestCount += change;
+    if (guestCount < 1) guestCount = 1;
+    document.getElementById("guest-count").textContent = guestCount;
+    document.getElementById("guest-input").value = guestCount;
+  }
+</script>
+
+
+</body>
+</html>
